@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="hu">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Webtech I - Új könyv felvétele</title>
+    <link rel="stylesheet" href="stylesheet.css">
+    <style>
+        .field-group {
+            margin-bottom: 14px;
+        }
+        .inline-options {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 14px;
+            margin-top: 6px;
+        }
+        .inline-options label {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            margin-top: 0;
+            cursor: pointer;
+        }
+        .inline-options input[type="radio"],
+        .inline-options input[type="checkbox"] {
+            width: auto;
+            margin: 0;
+        }
+        .input-error {
+            border: 2px solid #ff4d4d !important;
+            background-color: #ffe6e6 !important;
+        }
+        .error-text {
+            display: block;
+            color: #ff8a80;
+            font-size: 0.85rem;
+            font-weight: bold;
+            margin-top: 4px;
+            min-height: 1.1em;
+        }
+    </style>
+</head>
+<body>
+    <nav class="navbar" aria-label="Fő navigáció">
+        <div class="nav-links">
+            <a href="index.html" class="nav-btn">Home</a>
+            <a href="library.html" class="nav-btn">My Library</a>
+            <a href="add-book.html" class="nav-btn active">Add book</a>
+            <a href="stats.html" class="nav-btn">Stats</a>
+        </div>
+    </nav>
+
+    <div class="bg-pattern"></div>
+
+    <div class="container">
+        <div id="add-book-view" class="view form-container">
+            <h1>ADD BOOK</h1>
+
+            <form id="book-form" novalidate onsubmit="handleBookSubmit(event)">
+                <div class="field-group">
+                    <label for="book-title">Könyv címe:</label>
+                    <input type="text" id="book-title" placeholder="Add meg a könyv címét...">
+                    <span id="err-title" class="error-text"></span>
+                </div>
+
+                <div class="field-group">
+                    <label for="book-author">Szerző:</label>
+                    <input type="text" id="book-author" placeholder="Add meg a szerző nevét...">
+                    <span id="err-author" class="error-text"></span>
+                </div>
+
+                <div class="field-group">
+                    <label for="book-genre">Műfaj:</label>
+                    <input type="text" id="book-genre" placeholder="Pl.: Dark Fantasy, Sci-Fi, Thriller...">
+                    <span id="err-genre" class="error-text"></span>
+                </div>
+
+                <div class="field-group">
+                    <label for="book-status">Státusz:</label>
+                    <select id="book-status">
+                        <option value="Olvasandó">Olvasandó</option>
+                        <option value="Folyamatban">Folyamatban</option>
+                        <option value="Elolvasva">Elolvasva</option>
+                    </select>
+                </div>
+
+                <div class="field-group">
+                    <label for="book-date">Befejezési / tervezett dátum:</label>
+                    <input type="date" id="book-date">
+                    <span id="err-date" class="error-text"></span>
+                </div>
+
+                <div class="field-group">
+                    <label>Formátum (radio button):</label>
+                    <div class="inline-options" id="format-group">
+                        <label><input type="radio" name="book-format" value="Nyomtatott"> Nyomtatott</label>
+                        <label><input type="radio" name="book-format" value="E-könyv"> E-könyv</label>
+                        <label><input type="radio" name="book-format" value="Hangoskönyv"> Hangoskönyv</label>
+                    </div>
+                    <span id="err-format" class="error-text"></span>
+                </div>
+
+                <div class="field-group">
+                    <label for="book-color">Címke színe (színválasztó):</label>
+                    <input type="color" id="book-color" value="#fcc7bb" style="height: 44px; padding: 4px;">
+                </div>
+
+                <div class="field-group">
+                    <div class="inline-options" id="confirm-group">
+                        <label>
+                            <input type="checkbox" id="book-confirm">
+                            Megerősítem, hogy a megadott adatok pontosak
+                        </label>
+                    </div>
+                    <span id="err-confirm" class="error-text"></span>
+                </div>
+
+                <button type="submit" class="btn full-width">Mentés</button>
+            </form>
+
+            <a href="library.html" class="back-link">&larr; Vissza a könyvtárhoz</a>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>

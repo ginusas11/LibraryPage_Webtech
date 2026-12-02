@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="hu">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Webtech I - Könyvtár Alkalmazás (Főoldal)</title>
+    <link rel="stylesheet" href="stylesheet.css">
+    <style>
+        .hero-showcase {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 16px;
+            justify-content: center;
+            margin: 20px 0;
+        }
+        .showcase-card {
+            background-color: rgba(254, 235, 231, 0.12);
+            border: 1px solid var(--text-color);
+            border-radius: 6px;
+            padding: 20px;
+            width: 100%;
+            max-width: 200px;
+            box-sizing: border-box;
+            transition: transform 0.2s, border-color 0.2s, box-shadow 0.2s;
+        }
+        
+        .showcase-card:hover {
+            background-color: rgba(154, 111, 255, 0.12);
+            transform: translateY(-10px) scale(1.03);
+            border-color: var(--btn-color-2);
+            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.35);
+        }
+        .showcase-card img {
+            width: 100%;
+            height: 120px;
+            object-fit: cover;
+            border-radius: 6px;
+            display: block;
+            margin-bottom: 8px;
+        }
+        .external-links {
+            margin-top: 24px;
+            padding-top: 16px;
+            border-top: 1px solid rgba(255, 206, 195, 0.35);
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+            align-items: center;
+        }
+        .custom-link {
+            color: var(--btn-color-2);
+            text-decoration: none;
+            font-weight: bold;
+            padding: 4px 8px;
+            border-bottom: 1px dashed var(--btn-color-2);
+            transition: color 0.2s, background-color 0.2s;
+        }
+        .custom-link:hover {
+            color: var(--dark-brown);
+            background-color: var(--btn-color-2);
+            border-radius: 4px;
+            border-bottom-style: solid;
+        }
+        .custom-link:visited {
+            color: #ffd9d1;
+        }
+    </style>
+</head>
+<body>
+    <nav class="navbar" aria-label="Fő navigáció">
+        <div class="nav-links">
+            <a href="index.html" class="nav-btn active">Home</a>
+            <a href="library.html" class="nav-btn">My Library</a>
+            <a href="add-book.html" class="nav-btn">Add book</a>
+            <a href="stats.html" class="nav-btn">Stats</a>
+        </div>
+    </nav>
+
+    <div class="bg-pattern"></div>
+
+    <div class="container">
+        <div id="welcome-view" class="view">
+            <h1>WELCOME</h1>
+            <p class="subtitle" style="font-style: italic;">Store your books in a fashionable way</p>
+            <hr class="section-divider">
+            <p class="subtitle">What you can find here</p>
+
+            <div class="hero-showcase">
+                <div class="showcase-card">
+                    <img src="https://images.pexels.com/photos/34260873/pexels-photo-34260873.jpeg" alt="Könyv ikon">
+                    <span>Saját polc</span>
+                </div>
+                <div class="showcase-card">
+                    <img src="https://images.unsplash.com/photo-1512820790803-83ca734da794?auto=format&fit=crop&w=400&q=60" alt="Nyitott könyvek az asztalon">
+                    <span>Olvasási napló</span>
+                </div>
+                <div class="showcase-card">
+                    <img src="https://images.unsplash.com/photo-1481627834876-b7833e8f5570?auto=format&fit=crop&w=400&q=60" alt="Könyvespolc sorai">
+                    <span>Gyűjtemény</span>
+                </div>
+            </div>
+
+            <div class="external-links">
+                <a href="library.html" class="custom-link">Tovább a saját könyvtárhoz</a>
+                <a href="https://bookline.hu/sortlist/toplist.action?id=378&page=1" target="_blank" rel="noopener noreferrer" class="custom-link">Top 100 könyv (bookline.hu)</a>
+            </div>
+        </div>
+        </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>

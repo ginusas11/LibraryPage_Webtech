@@ -8,6 +8,14 @@
 </head>
 <body>
 
+    <nav class="navbar" aria-label="Fő navigáció">
+        <div class="nav-links">
+            <button type="button" class="nav-btn active" onclick="showView('welcome-view', this)">Home</button>
+            <button type="button" class="nav-btn" onclick="showView('library-view', this)">My Library</button>
+            <button type="button" class="nav-btn" onclick="showView('add-book-view', this)">Add book</button>
+        </div>
+    </nav>
+
     <!-- A forgatott háttér minta -->
     <div class="bg-pattern"></div>
 
@@ -72,20 +80,21 @@
             <h1>MY LIBRARY</h1>
             
             <div class="menu-list">
-                <div class="menu-item" onclick="alert('Itt jön majd az Add Book űrlap!')">ADD BOOK ⊕</div>
-                <div class="menu-item">MY BOOKS 📖</div>
-                <div class="menu-item">WISHLIST ★</div>
+                <div class="menu-item" onclick="showView('add-book-view')">ADD BOOK ⊕</div>
             </div>
 
-            <!-- Polc vizualizáció -->
-            <div class="bookshelf-preview">
-                <p style="margin: 0 0 10px 0; font-size: 0.9rem; color: var(--btn-color-2);">Bookshelf:</p>
-                <div class="shelf">
-                    <div class="book-spine" style="width: 25px;" title="Példa könyv (250 oldal)"></div>
-                    <div class="book-spine" style="width: 45px;" title="Vastagabb könyv (450 oldal)"></div>
-                    <div class="book-spine" style="width: 15px;" title="Vékony könyv (120 oldal)"></div>
-                </div>
+            <div class="filter-bar">
+                <label for="status-filter">Státusz szűrő:</label>
+                <select id="status-filter" onchange="renderBooks()">
+                    <option value="ALL">Összes</option>
+                    <option value="Olvasandó">Olvasandó</option>
+                    <option value="Folyamatban">Folyamatban</option>
+                    <option value="Elolvasva">Elolvasva</option>
+                </select>
             </div>
+
+            <!-- Ide kerülnek a hozzáadott könyvek -->
+            <div id="book-list" class="book-list"></div>
 
             <button class="btn btn-secondary full-width" style="margin-top: 20px;" onclick="showView('welcome-view')">Kijelentkezés</button>
 
@@ -94,6 +103,28 @@
             </div>
         </div>
 
+        <!-- ADD BOOK NÉZET -->
+        <div id="add-book-view" class="view form-container" style="display: none;">
+            <h1>ADD BOOK</h1>
+            <label for="book-title">Könyv címe:</label>
+            <input type="text" id="book-title" placeholder="Add meg a könyv címét...">
+
+            <label for="book-author">Szerző:</label>
+            <input type="text" id="book-author" placeholder="Add meg a szerző nevét...">
+
+            <label for="book-genre">Műfaj:</label>
+            <input type="text" id="book-genre" placeholder="Pl.: Dark Fantasy, Sci-Fi, Thriller...">
+
+            <label for="book-status">Státusz:</label>
+            <select id="book-status">
+                <option value="Olvasandó">Olvasandó</option>
+                <option value="Folyamatban">Folyamatban</option>
+                <option value="Elolvasva">Elolvasva</option>
+            </select>
+
+            <button type="button" class="btn full-width" onclick="addBook()">Mentés</button>
+            <span class="back-link" onclick="showView('library-view')">&larr; Vissza a könyvtárhoz</span>
+        </div>
     </div>
 
     <script src="script.js"></script>

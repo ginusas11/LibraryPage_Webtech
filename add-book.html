@@ -1,9 +1,9 @@
 <!DOCTYPE html>
-<html lang="hu">
+<html lang="en">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Webtech I - Új könyv felvétele</title>
+    <title>Webtech I - Add New Book</title>
     <link rel="stylesheet" href="stylesheet.css">
     <style>
         .field-group {
@@ -42,7 +42,7 @@
     </style>
 </head>
 <body>
-    <nav class="navbar" aria-label="Fő navigáció">
+    <nav class="navbar" aria-label="Main navigation">
         <div class="nav-links">
             <a href="index.html" class="nav-btn">Home</a>
             <a href="library.html" class="nav-btn">My Library</a>
@@ -59,50 +59,50 @@
 
             <form id="book-form" novalidate onsubmit="handleBookSubmit(event)">
                 <div class="field-group">
-                    <label for="book-title">Könyv címe:</label>
-                    <input type="text" id="book-title" placeholder="Add meg a könyv címét...">
+                    <label for="book-title">Book title:</label>
+                    <input type="text" id="book-title" placeholder="Enter the book title...">
                     <span id="err-title" class="error-text"></span>
                 </div>
 
                 <div class="field-group">
-                    <label for="book-author">Szerző:</label>
-                    <input type="text" id="book-author" placeholder="Add meg a szerző nevét...">
+                    <label for="book-author">Author:</label>
+                    <input type="text" id="book-author" placeholder="Enter the author's name...">
                     <span id="err-author" class="error-text"></span>
                 </div>
 
                 <div class="field-group">
-                    <label for="book-genre">Műfaj:</label>
-                    <input type="text" id="book-genre" placeholder="Pl.: Dark Fantasy, Sci-Fi, Thriller...">
+                    <label for="book-genre">Genre:</label>
+                    <input type="text" id="book-genre" placeholder="E.g.: Dark Fantasy, Sci-Fi, Thriller...">
                     <span id="err-genre" class="error-text"></span>
                 </div>
 
                 <div class="field-group">
-                    <label for="book-status">Státusz:</label>
+                    <label for="book-status">Status:</label>
                     <select id="book-status">
-                        <option value="Olvasandó">Olvasandó</option>
-                        <option value="Folyamatban">Folyamatban</option>
-                        <option value="Elolvasva">Elolvasva</option>
+                        <option value="To read">To read</option>
+                        <option value="In progress">In progress</option>
+                        <option value="Finished">Finished</option>
                     </select>
                 </div>
 
                 <div class="field-group">
-                    <label for="book-date">Befejezési / tervezett dátum:</label>
+                    <label for="book-date">Completion / planned date:</label>
                     <input type="date" id="book-date">
                     <span id="err-date" class="error-text"></span>
                 </div>
 
                 <div class="field-group">
-                    <label>Formátum (radio button):</label>
+                    <label>Format (radio button):</label>
                     <div class="inline-options" id="format-group">
-                        <label><input type="radio" name="book-format" value="Nyomtatott"> Nyomtatott</label>
-                        <label><input type="radio" name="book-format" value="E-könyv"> E-könyv</label>
-                        <label><input type="radio" name="book-format" value="Hangoskönyv"> Hangoskönyv</label>
+                        <label><input type="radio" name="book-format" value="Print"> Print</label>
+                        <label><input type="radio" name="book-format" value="E-book"> E-book</label>
+                        <label><input type="radio" name="book-format" value="Audiobook"> Audiobook</label>
                     </div>
                     <span id="err-format" class="error-text"></span>
                 </div>
 
                 <div class="field-group">
-                    <label for="book-color">Címke színe (színválasztó):</label>
+                    <label for="book-color">Label color (color picker):</label>
                     <input type="color" id="book-color" value="#fcc7bb" style="height: 44px; padding: 4px;">
                 </div>
 
@@ -110,16 +110,16 @@
                     <div class="inline-options" id="confirm-group">
                         <label>
                             <input type="checkbox" id="book-confirm">
-                            Megerősítem, hogy a megadott adatok pontosak
+                            I confirm that the data provided is accurate
                         </label>
                     </div>
                     <span id="err-confirm" class="error-text"></span>
                 </div>
 
-                <button type="submit" class="btn full-width">Mentés</button>
+                <button type="submit" class="btn full-width">Save</button>
             </form>
 
-            <a href="library.html" class="back-link">&larr; Vissza a könyvtárhoz</a>
+            <a href="library.html" class="back-link">&larr; Back to the library</a>
         </div>
     </div>
 

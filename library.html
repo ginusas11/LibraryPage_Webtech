@@ -1,9 +1,9 @@
 <!DOCTYPE html>
-<html lang="hu">
+<html lang="en">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Webtech I - Saját Könyvtár</title>
+    <title>Webtech I - My Library</title>
     <link rel="stylesheet" href="stylesheet.css">
     <style>
         .books-table {
@@ -42,7 +42,7 @@
     </style>
 </head>
 <body>
-    <nav class="navbar" aria-label="Fő navigáció">
+    <nav class="navbar" aria-label="Main navigation">
         <div class="nav-links">
             <a href="index.html" class="nav-btn">Home</a>
             <a href="library.html" class="nav-btn active">My Library</a>
@@ -62,72 +62,72 @@
             </div>
 
             <div class="filter-bar">
-                <label for="status-filter">Státusz szűrő:</label>
+                <label for="status-filter">Status filter:</label>
                 <select id="status-filter" onchange="renderBooks()">
-                    <option value="ALL">Összes</option>
-                    <option value="Olvasandó">Olvasandó</option>
-                    <option value="Folyamatban">Folyamatban</option>
-                    <option value="Elolvasva">Elolvasva</option>
+                    <option value="ALL">All</option>
+                    <option value="To read">To read</option>
+                    <option value="In progress">In progress</option>
+                    <option value="Finished">Finished</option>
                 </select>
             </div>
 
             <div id="book-list" class="book-list"></div>
 
             <div class="table-wrapper">
-                <table class="books-table" aria-label="Könyvek táblázata">
+                <table class="books-table" aria-label="Books table">
                     <thead>
                         <tr>
-                            <th>Cím</th>
-                            <th>Szerző</th>
-                            <th>Műfaj</th>
-                            <th>Formátum</th>
-                            <th>Dátum</th>
-                            <th>Státusz</th>
-                            <th>Módosítás</th>
+                            <th>Title</th>
+                            <th>Author</th>
+                            <th>Genre</th>
+                            <th>Format</th>
+                            <th>Date</th>
+                            <th>Status</th>
+                            <th>Edit</th>
                         </tr>
                     </thead>
                     <tbody id="books-table-body"></tbody>
                 </table>
             </div>
 
-<!-- SZERKESZTŐ ŰRLAP (alapból rejtve) -->
+<!-- EDIT FORM (hidden by default) -->
 <div id="edit-book-panel" class="form-container" style="display: none; margin-top: 24px; padding-top: 18px; border-top: 2px solid var(--text-color);">
-    <h2 style="margin-top: 0;">KÖNYV MÓDOSÍTÁSA</h2>
+    <h2 style="margin-top: 0;">EDIT BOOK</h2>
     <p id="edit-book-header" style="color: var(--btn-color-2); font-weight: bold;"></p>
 
     <form id="edit-book-form" novalidate onsubmit="saveEditedBook(event)">
         <input type="hidden" id="edit-book-index">
 
         <div class="field-group">
-            <label for="edit-book-genre">Műfaj:</label>
-            <input type="text" id="edit-book-genre" placeholder="Pl.: Dark Fantasy, Sci-Fi...">
+            <label for="edit-book-genre">Genre:</label>
+            <input type="text" id="edit-book-genre" placeholder="E.g.: Dark Fantasy, Sci-Fi...">
             <span id="err-edit-genre" class="error-text"></span>
         </div>
 
         <div class="field-group">
-            <label for="edit-book-date">Befejezési / tervezett dátum:</label>
+            <label for="edit-book-date">Completion / planned date:</label>
             <input type="date" id="edit-book-date">
             <span id="err-edit-date" class="error-text"></span>
         </div>
 
         <div class="field-group">
-            <label>Formátum:</label>
+            <label>Format:</label>
             <div class="inline-options" id="edit-format-group">
-                <label><input type="radio" name="edit-book-format" value="Nyomtatott"> Nyomtatott</label>
-                <label><input type="radio" name="edit-book-format" value="E-könyv"> E-könyv</label>
-                <label><input type="radio" name="edit-book-format" value="Hangoskönyv"> Hangoskönyv</label>
+                <label><input type="radio" name="edit-book-format" value="Print"> Print</label>
+                <label><input type="radio" name="edit-book-format" value="E-book"> E-book</label>
+                <label><input type="radio" name="edit-book-format" value="Audiobook"> Audiobook</label>
             </div>
             <span id="err-edit-format" class="error-text"></span>
         </div>
 
         <div style="display: flex; gap: 10px; margin-top: 12px;">
-            <button type="submit" class="btn" style="flex: 1;">Változtatások mentése</button>
-            <button type="button" class="btn btn-secondary" onclick="closeEditPanel()">Mégse</button>
+            <button type="submit" class="btn" style="flex: 1;">Save changes</button>
+            <button type="button" class="btn btn-secondary" onclick="closeEditPanel()">Cancel</button>
         </div>
     </form>
 </div>
 
-<a href="index.html" class="btn btn-secondary full-width" style="display: block; text-align: center; text-decoration: none; margin-top: 20px;">Vissza a főoldalra</a>
+<a href="index.html" class="btn btn-secondary full-width" style="display: block; text-align: center; text-decoration: none; margin-top: 20px;">Back to the home page</a>
         </div>
     </div>
 

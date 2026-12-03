@@ -72,42 +72,42 @@ function handleBookSubmit(event) {
     const title = titleInput ? titleInput.value.trim() : '';
     const author = authorInput ? authorInput.value.trim() : '';
     const genre = genreInput ? genreInput.value.trim() : '';
-    const status = statusInput ? statusInput.value : 'Olvasandó';
+    const status = statusInput ? statusInput.value : 'To read';
     const date = dateInput ? dateInput.value : '';
     const color = colorInput ? colorInput.value : '#fcc7bb';
     const format = formatChecked ? formatChecked.value : '';
     const confirmed = confirmInput ? confirmInput.checked : false;
 
     if (!title) {
-        setFieldError(titleInput, errTitle, 'A könyv címének megadása kötelező.');
+        setFieldError(titleInput, errTitle, 'Book title is required.');
         isValid = false;
     } else if (title.length < 2) {
-        setFieldError(titleInput, errTitle, 'A cím legalább 2 karakter legyen.');
+        setFieldError(titleInput, errTitle, 'The title must be at least 2 characters long.');
         isValid = false;
     }
 
     if (!author) {
-        setFieldError(authorInput, errAuthor, 'A szerző megadása kötelező.');
+        setFieldError(authorInput, errAuthor, 'Author is required.');
         isValid = false;
     }
 
     if (!genre) {
-        setFieldError(genreInput, errGenre, 'A műfaj megadása kötelező.');
+        setFieldError(genreInput, errGenre, 'Genre is required.');
         isValid = false;
     }
 
     if (!date) {
-        setFieldError(dateInput, errDate, 'Válassz ki egy érvényes dátumot.');
+        setFieldError(dateInput, errDate, 'Please select a valid date.');
         isValid = false;
     }
 
     if (!format) {
-        setFieldError(formatGroup, errFormat, 'Válaszd ki a könyv formátumát.');
+        setFieldError(formatGroup, errFormat, 'Please select the book format.');
         isValid = false;
     }
 
     if (!confirmed) {
-        setFieldError(confirmInput, errConfirm, 'A mentéshez be kell jelölni a megerősítést.');
+        setFieldError(confirmInput, errConfirm, 'You must tick the confirmation to save.');
         isValid = false;
     }
 
@@ -121,8 +121,8 @@ function handleBookSubmit(event) {
 }
 
 function cycleBookStatus(index) {
-    const order = ['Olvasandó', 'Folyamatban', 'Elolvasva'];
-    const current = books[index].status || 'Olvasandó';
+    const order = ['To read', 'In progress', 'Finished'];
+    const current = books[index].status || 'To read';
     const nextIndex = (order.indexOf(current) + 1) % order.length;
     books[index].status = order[nextIndex];
     localStorage.setItem('myBooks', JSON.stringify(books));
@@ -142,10 +142,10 @@ function editBookDetails(index) {
     const currentGenre = book.genre || '';
     const currentDate = book.date || '';
 
-    const newGenre = prompt('Add meg az új műfajt (genre):', currentGenre);
+    const newGenre = prompt('Enter the new genre:', currentGenre);
     if (newGenre === null) return;
 
-    const newDate = prompt('Add meg az új dátumot (ÉÉÉÉ-HH-NN):', currentDate);
+    const newDate = prompt('Enter the new date (YYYY-MM-DD):', currentDate);
     if (newDate === null) return;
 
     const trimmedGenre = newGenre.trim();
@@ -172,17 +172,17 @@ function renderBooks() {
     const filteredBooks = books
         .map((book, index) => ({ ...book, originalIndex: index }))
         .filter(book => {
-            const bookStatus = book.status || 'Olvasandó';
+            const bookStatus = book.status || 'To read';
             return selectedStatus === 'ALL' || bookStatus === selectedStatus;
         });
 
     if (listContainer) {
         if (filteredBooks.length === 0) {
-            listContainer.innerHTML = '<p class="empty-msg">Nincs a szűrésnek megfelelő könyv.</p>';
+            listContainer.innerHTML = '<p class="empty-msg">No books match the filter.</p>';
         } else {
             listContainer.innerHTML = filteredBooks.map(book => {
-                const status = book.status || 'Olvasandó';
-                const genre = book.genre || 'Ismeretlen műfaj';
+                const status = book.status || 'To read';
+                const genre = book.genre || 'Unknown genre';
                 const color = book.color || '#fcc7bb';
                 const format = book.format || '-';
                 const date = book.date || '-';
@@ -191,13 +191,13 @@ function renderBooks() {
                         <div class="book-info">
                             <strong>${escapeHtml(book.title)}</strong>
                             <span>${escapeHtml(book.author)} &bull; <em>${escapeHtml(genre)}</em> &bull; ${escapeHtml(format)} (${escapeHtml(date)})</span>
-                            <span class="book-status" onclick="cycleBookStatus(${book.originalIndex})" title="Kattints a státusz váltásához">
-                                Státusz: ${escapeHtml(status)}
+                            <span class="book-status" onclick="cycleBookStatus(${book.originalIndex})" title="Click to change the status">
+                                Status: ${escapeHtml(status)}
                             </span>
                         </div>
                         <div style="display: flex; gap: 6px;">
-                            <button type="button" class="btn-delete" onclick="openEditPanel(${book.originalIndex})" title="Dátum és műfaj módosítása">&#9998;</button>
-                            <button type="button" class="btn-delete" onclick="deleteBook(${book.originalIndex})" title="Törlés">&#10005;</button>
+                            <button type="button" class="btn-delete" onclick="openEditPanel(${book.originalIndex})" title="Edit date and genre">&#9998;</button>
+                            <button type="button" class="btn-delete" onclick="deleteBook(${book.originalIndex})" title="Delete">&#10005;</button>
                         </div>
                     </div>
                 `;
@@ -207,11 +207,11 @@ function renderBooks() {
 
     if (tableBody) {
         if (filteredBooks.length === 0) {
-            tableBody.innerHTML = '<tr><td colspan="7" style="text-align:center;">Nincs megjeleníthető könyv.</td></tr>';
+            tableBody.innerHTML = '<tr><td colspan="7" style="text-align:center;">No books to display.</td></tr>';
         } else {
             tableBody.innerHTML = filteredBooks.map(book => {
-                const status = book.status || 'Olvasandó';
-                const genre = book.genre || 'Ismeretlen műfaj';
+                const status = book.status || 'To read';
+                const genre = book.genre || 'Unknown genre';
                 const format = book.format || '-';
                 const date = book.date || '-';
                 const color = book.color || '#fcc7bb';
@@ -224,8 +224,8 @@ function renderBooks() {
                         <td>${escapeHtml(date)}</td>
                         <td>${escapeHtml(status)}</td>
                         <td>
-                            <button type="button" class="btn-delete" onclick="openEditPanel(${book.originalIndex})" title="Módosítás">&#9998;</button>
-                            <button type="button" class="btn-delete" onclick="deleteBook(${book.originalIndex})" title="Törlés">&#10005;</button>
+                            <button type="button" class="btn-delete" onclick="openEditPanel(${book.originalIndex})" title="Edit">&#9998;</button>
+                            <button type="button" class="btn-delete" onclick="deleteBook(${book.originalIndex})" title="Delete">&#10005;</button>
                         </td>
                     </tr>
                 `;
@@ -239,15 +239,15 @@ function renderStats() {
     if (!statsBody) return;
 
     const total = books.length;
-    const toRead = books.filter(b => (b.status || 'Olvasandó') === 'Olvasandó').length;
-    const reading = books.filter(b => b.status === 'Folyamatban').length;
-    const finished = books.filter(b => b.status === 'Elolvasva').length;
+    const toRead = books.filter(b => (b.status || 'To read') === 'To read').length;
+    const reading = books.filter(b => b.status === 'In progress').length;
+    const finished = books.filter(b => b.status === 'Finished').length;
 
     statsBody.innerHTML = `
-        <tr><td>Összes könyv</td><td>${total}</td></tr>
-        <tr><td>Olvasandó</td><td>${toRead}</td></tr>
-        <tr><td>Folyamatban</td><td>${reading}</td></tr>
-        <tr><td>Elolvasva</td><td>${finished}</td></tr>
+        <tr><td>Total books</td><td>${total}</td></tr>
+        <tr><td>To read</td><td>${toRead}</td></tr>
+        <tr><td>In progress</td><td>${reading}</td></tr>
+        <tr><td>Finished</td><td>${finished}</td></tr>
     `;
 }
 function openEditPanel(index) {
@@ -302,17 +302,17 @@ function saveEditedBook(event) {
     let isValid = true;
 
     if (!genre) {
-        setFieldError(genreInput, errGenre, 'A műfaj megadása kötelező.');
+        setFieldError(genreInput, errGenre, 'Genre is required.');
         isValid = false;
     }
 
     if (!date) {
-        setFieldError(dateInput, errDate, 'Válassz ki egy érvényes dátumot.');
+        setFieldError(dateInput, errDate, 'Please select a valid date.');
         isValid = false;
     }
 
     if (!format) {
-        setFieldError(formatGroup, errFormat, 'Válaszd ki a könyv formátumát.');
+        setFieldError(formatGroup, errFormat, 'Please select the book format.');
         isValid = false;
     }
 
@@ -358,12 +358,12 @@ function saveEditedBook(event) {
     let isValid = true;
 
     if (!genre) {
-        setFieldError(genreInput, errGenre, 'A műfaj megadása kötelező.');
+        setFieldError(genreInput, errGenre, 'Genre is required.');
         isValid = false;
     }
 
     if (!format) {
-        setFieldError(formatGroup, errFormat, 'Válaszd ki a könyv formátumát.');
+        setFieldError(formatGroup, errFormat, 'Please select the book format.');
         isValid = false;
     }
 

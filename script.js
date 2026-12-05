@@ -1,35 +1,5 @@
 let books = JSON.parse(localStorage.getItem('myBooks')) || [];
 
-function showView(viewId, clickedBtn = null) {
-    const views = document.querySelectorAll('.view');
-    views.forEach(view => {
-        view.style.display = 'none';
-    });
-
-    const targetView = document.getElementById(viewId);
-    if (targetView) {
-        targetView.style.display = 'block';
-    }
-
-    if (viewId === 'library-view') {
-        renderBooks();
-    }
-
-    const navButtons = document.querySelectorAll('.nav-btn');
-    navButtons.forEach(btn => btn.classList.remove('active'));
-
-    if (clickedBtn) {
-        clickedBtn.classList.add('active');
-    } else {
-        const matchingBtn = Array.from(navButtons).find(btn =>
-            btn.getAttribute('onclick')?.includes(`'${viewId}'`)
-        );
-        if (matchingBtn) {
-            matchingBtn.classList.add('active');
-        }
-    }
-}
-
 function clearFieldError(inputEl, errorEl) {
     if (inputEl) inputEl.classList.remove('input-error');
     if (errorEl) errorEl.textContent = '';
@@ -133,32 +103,6 @@ function deleteBook(index) {
     books.splice(index, 1);
     localStorage.setItem('myBooks', JSON.stringify(books));
     renderBooks();
-}
-
-function editBookDetails(index) {
-    const book = books[index];
-    if (!book) return;
-
-    const currentGenre = book.genre || '';
-    const currentDate = book.date || '';
-
-    const newGenre = prompt('Enter the new genre:', currentGenre);
-    if (newGenre === null) return;
-
-    const newDate = prompt('Enter the new date (YYYY-MM-DD):', currentDate);
-    if (newDate === null) return;
-
-    const trimmedGenre = newGenre.trim();
-    const trimmedDate = newDate.trim();
-
-    if (trimmedGenre) {
-        book.genre = trimmedGenre;
-    }
-    book.date = trimmedDate;
-
-    localStorage.setItem('myBooks', JSON.stringify(books));
-    renderBooks();
-    renderStats();
 }
 
 function renderBooks() {
@@ -277,55 +221,6 @@ function openEditPanel(index) {
 
     panel.style.display = 'block';
     panel.scrollIntoView({ behavior: 'smooth' });
-}
-
-function saveEditedBook(event) {
-    event.preventDefault();
-
-    const index = parseInt(document.getElementById('edit-book-index').value, 10);
-    const genreInput = document.getElementById('edit-book-genre');
-    const dateInput = document.getElementById('edit-book-date');
-    const formatGroup = document.getElementById('edit-format-group');
-    const formatChecked = document.querySelector('input[name="edit-book-format"]:checked');
-
-    const errGenre = document.getElementById('err-edit-genre');
-    const errDate = document.getElementById('err-edit-date');
-    const errFormat = document.getElementById('err-edit-format');
-
-    clearFieldError(genreInput, errGenre);
-    clearFieldError(dateInput, errDate);
-    clearFieldError(formatGroup, errFormat);
-
-    const genre = genreInput.value.trim();
-    const date = dateInput.value;
-    const format = formatChecked ? formatChecked.value : '';
-    let isValid = true;
-
-    if (!genre) {
-        setFieldError(genreInput, errGenre, 'Genre is required.');
-        isValid = false;
-    }
-
-    if (!date) {
-        setFieldError(dateInput, errDate, 'Please select a valid date.');
-        isValid = false;
-    }
-
-    if (!format) {
-        setFieldError(formatGroup, errFormat, 'Please select the book format.');
-        isValid = false;
-    }
-
-    if (!isValid || isNaN(index) || !books[index]) return;
-
-    books[index].genre = genre;
-    books[index].date = date;
-    books[index].format = format;
-
-    localStorage.setItem('myBooks', JSON.stringify(books));
-    closeEditPanel();
-    renderBooks();
-    renderStats();
 }
 
 function closeEditPanel() {

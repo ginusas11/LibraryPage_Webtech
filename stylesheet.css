@@ -5,7 +5,6 @@
     --btn-color-2: #FCC7BB;
     --dark-brown: #701905;
     --light-bg: #FEEBE7;
-    --book-pattern: url(book-svgrepo-com.svg);
 }
 
 body {
@@ -105,12 +104,6 @@ h1 {
     font-size: 2rem;
     margin-bottom: 30px;
     color: var(--btn-color-2);
-}
-
-.btn-group {
-    display: flex; 
-    flex-direction: column;
-    gap: 15px;
 }
 
 .btn {
